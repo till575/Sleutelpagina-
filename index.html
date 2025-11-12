@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Voer code in</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body { font-family: system-ui, sans-serif; display:flex; align-items:center; justify-content:center; height:100vh; margin:0; background:#f5f5f5; }
+    .card{ background:white; padding:24px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,.08); width:320px; text-align:center; }
+    input[type="text"]{ width:100%; padding:10px; font-size:18px; margin-top:10px; box-sizing:border-box; text-align:center; letter-spacing:4px; }
+    button{ margin-top:12px; padding:10px 14px; font-size:16px; cursor:pointer; }
+    .message{ margin-top:14px; word-break:break-word; }
+    code { background:#f0f0f0; padding:4px 8px; border-radius:4px; display:inline-block; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Voer de 4-cijferige code in</h2>
+    <input id="code" type="text" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="0000" aria-label="4-cijferige code">
+    <button id="check">Controleer</button>
+    <div class="message" id="msg" aria-live="polite"></div>
+  </div>
+
+  <script>
+    // Let op: deze pagina gebruikt client-side controle (zichtbaar in bron).
+    const CORRECT_CODE = "0529";
+    const SLEUTEL = "SLEUTEL-0529";
+
+    function showMessage(text, color) {
+      const msg = document.getElementById('msg');
+      msg.textContent = text;
+      msg.style.color = color || 'black';
+    }
+
+    document.getElementById('check').addEventListener('click', () => {
+      const inp = document.getElementById('code').value.trim();
+      if (!/^\d{4}$/.test(inp)) {
+        showMessage("Voer een geldige 4-cijferige code in.", "darkred");
+        return;
+      }
+      if (inp === CORRECT_CODE) {
+        const msg = document.getElementById('msg');
+        msg.innerHTML = "<strong>Correct!</strong><br>Hier is de sleutel:<br><code>" + SLEUTEL + "</code>";
+        msg.style.color = "green";
+      } else {
+        showMessage("Foute code — probeer het opnieuw.", "darkred");
+      }
+    });
+
+    document.getElementById('code').addEventListener('keyup', (e) => {
+      if (e.key === 'Enter') document.getElementById('check').click();
+    });
+  </script>
+</body>
+</html>
